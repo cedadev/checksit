@@ -28,7 +28,7 @@ def _gather_config_files(package=None):
     _config = PACKAGE_ROOT.joinpath("etc", ini_file)
 
     #if not os.path.isfile(_config):
-    if not _config.is_file()
+    if not _config.is_file():
         print(f"[WARN] Cannot load default config file from: {_config}")
     else:
         conf_files.append(_config)
