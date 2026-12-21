@@ -239,11 +239,11 @@ def test_validate_orcid_ID():
 
 def test_orcid_url_exists():
     assert crf.orcid_url_exists("https://orcid.org/0000-0001-7430-8655", {}, label="Test") == []
-    assert crf.orcid_url_exists("https://orcid.org/1234-5678-9012-3456X", {}, label="Test") == [CheckIssue(
+    assert crf.orcid_url_exists("https://orcid.org/1234-5678-9012-3456", {}, label="Test") == [CheckIssue(
         category=IssueCategory.URL_NOT_FOUND,
         target_type="Test",
         target_name="Test",
-        message="`1234-5678-9012-3456X` does not exist in the ORCID database.",
+        message="`1234-5678-9012-3456` does not exist in the ORCID database.",
     )]
 
 
@@ -446,11 +446,11 @@ def test_url_checker():
 
     # check ORCID URL, should be redirected to orcid_url_exists function
     assert crf.orcid_url_exists("https://orcid.org/0000-0001-7430-8655", {}, label="Test") == []
-    assert crf.orcid_url_exists("https://orcid.org/1234-5678-9012-3456X", {}, label="Test") == [CheckIssue(
+    assert crf.orcid_url_exists("https://orcid.org/1234-5678-9012-3456", {}, label="Test") == [CheckIssue(
         category=IssueCategory.URL_NOT_FOUND,
         target_type="Test",
         target_name="Test",
-        message="`1234-5678-9012-3456X` does not exist in the ORCID database.",
+        message="`1234-5678-9012-3456` does not exist in the ORCID database.",
     )]
 
 
