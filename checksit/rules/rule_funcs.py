@@ -324,6 +324,41 @@ def validate_orcid_ID(
     return errors
 
 
+def orcid_url_exists(
+    value: str,
+    context: Any,
+    extras: Optional[List[str]] = None,
+    label: str = "",
+) -> List[CheckIssue]:
+    """Check if the ORCID URL exists in the ORCID database.
+
+    Check ORCID URL using the ORCID public API to see if it exists in the ORCID
+    database.
+
+    Args:
+        value: value to check
+        label: label to prepend to error message returned
+
+    Returns:
+        List with error string if ORCID ID is not found in the ORCID database.
+    """
+    label = label.replace("*", "").removeprefix("[").removesuffix("]")
+    errors = []
+    orcid_digits = value[-19:]
+    url = f"https://pub.orcid.org/v3.0/{orcid_digits}/person"
+    res = requests.get(url, headers={"Accept": "application/json"})
+    if res.status_code != 200:
+        errors.append(
+            CheckIssue(
+                category=IssueCategory.URL_NOT_FOUND,
+                target_type=label.split(":")[0],
+                target_name=":".join(label.split(":")[1:]).removeprefix(":") or label,
+                message=f"`{orcid_digits}` does not exist in the ORCID database.",
+            )
+        )
+    return errors
+
+
 def list_of_names(
     value: Union[str, List[str]],
     context: Any,
@@ -529,6 +564,9 @@ def url_checker(
     """
     label = label.replace("*", "").removeprefix("[").removesuffix("]")
     warnings = []
+
+    if value.startswith("https://orcid.org/"):
+        return orcid_url_exists(value, context, extras, label)
 
     try:
         url = urlopen(value)
